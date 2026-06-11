@@ -21,31 +21,31 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Divyanshu Upadhyay — Computer Science Engineer',
+  title: 'Divyanshu Upadhyay — A Journey Through an Engineer\u2019s Mind',
   description:
-    'Portfolio of Divyanshu Upadhyay — B.Tech CSE student specializing in Java, Cloud Computing, and Full-Stack Development. AWS certified with expertise in building intelligent software solutions.',
+    'An interactive cinematic experience. Travel through the mind of Divyanshu Upadhyay — from a first spark of curiosity, through forged algorithms and living machines, to the systems that connect them.',
   keywords: [
     'Divyanshu Upadhyay',
-    'Portfolio',
+    'Interactive Experience',
     'Computer Science',
-    'Java Developer',
-    'AWS Certified',
-    'Full Stack Developer',
-    'B.Tech CSE',
+    'Software Engineer',
+    'Cloud Computing',
+    'CodeFixer AI',
+    'MoodTunes',
   ],
   authors: [{ name: 'Divyanshu Upadhyay' }],
   openGraph: {
-    title: 'Divyanshu Upadhyay — Computer Science Engineer',
+    title: 'Divyanshu Upadhyay — A Journey Through an Engineer\u2019s Mind',
     description:
-      'B.Tech CSE student specializing in Java, Cloud Computing, and Full-Stack Development.',
+      'Not a portfolio. An interactive cinematic journey — curiosity, the forge, the machines, the network, the horizon.',
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Divyanshu Upadhyay — Computer Science Engineer',
+    title: 'Divyanshu Upadhyay — A Journey Through an Engineer\u2019s Mind',
     description:
-      'B.Tech CSE student specializing in Java, Cloud Computing, and Full-Stack Development.',
+      'Not a portfolio. An interactive cinematic journey — curiosity, the forge, the machines, the network, the horizon.',
   },
 };
 

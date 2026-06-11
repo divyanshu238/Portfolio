@@ -1,69 +1,89 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+// ═══════════════════════════════════════════════════════════
+// THE JOURNEY
+// Not a portfolio. A single continuous travel through a mind:
+// Overture → Signal → Forge → Creator → Network → Evolution → Horizon
+// The fixed cosmos behind transforms as the story scrolls.
+// ═══════════════════════════════════════════════════════════
+
+import { useEffect, useRef } from 'react';
+import dynamic from 'next/dynamic';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import Lenis from 'lenis';
 
-import LoadingScreen from '@/components/ui/LoadingScreen';
-import CursorGlow from '@/components/ui/CursorGlow';
-import AuroraBackground from '@/components/background/AuroraBackground';
-import Navbar from '@/components/ui/Navbar';
-import Hero from '@/components/sections/Hero';
-import About from '@/components/sections/About';
-import Skills from '@/components/sections/Skills';
-import DSAUniverse from '@/components/sections/DSAUniverse';
-import Projects from '@/components/sections/Projects';
-import EngineeringDashboard from '@/components/sections/EngineeringDashboard';
-import Certifications from '@/components/sections/Certifications';
-import Education from '@/components/sections/Education';
-import Contact from '@/components/sections/Contact';
+import Act from '@/components/experience/Act';
+import ProgressRail from '@/components/experience/ProgressRail';
+import { acts } from '@/lib/story';
+
+const CosmosCanvas = dynamic(() => import('@/components/experience/CosmosCanvas'), {
+  ssr: false,
+});
 
 export default function Home() {
-  const [loaded, setLoaded] = useState(false);
+  const progressRef = useRef(0);
 
-  // Lenis smooth scroll
   useEffect(() => {
-    if (!loaded) return;
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 2,
-    });
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressRef.current = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    };
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      return () => window.removeEventListener('scroll', update);
     }
-    requestAnimationFrame(raf);
 
-    return () => lenis.destroy();
-  }, [loaded]);
-
-  const handleLoadComplete = useCallback(() => {
-    setLoaded(true);
+    const lenis = new Lenis({
+      duration: 1.4,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      touchMultiplier: 1.6,
+    });
+    let frame = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      update();
+      frame = requestAnimationFrame(raf);
+    };
+    frame = requestAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(frame);
+      lenis.destroy();
+    };
   }, []);
 
-  return (
-    <>
-      {!loaded && <LoadingScreen onComplete={handleLoadComplete} />}
-      <main className={`relative min-h-screen ${loaded ? '' : 'overflow-hidden h-screen'}`}>
-        <CursorGlow />
-        <AuroraBackground />
-        <Navbar />
+  // The overture dissolves the moment the descent begins
+  const { scrollYProgress } = useScroll();
+  const overtureOpacity = useTransform(scrollYProgress, [0, 0.03], [1, 0]);
 
-        {/* Cinematic narrative flow:
-            AI Core Processor → About → Skills → DSA Universe →
-            Projects Laboratory → Engineering Dashboard →
-            Cloud Certifications → Education → Contact Portal */}
-        <Hero />
-        <About />
-        <Skills />
-        <DSAUniverse />
-        <Projects />
-        <EngineeringDashboard />
-        <Certifications />
-        <Education />
-        <Contact />
-      </main>
-    </>
+  return (
+    <main className="relative">
+      <CosmosCanvas progress={progressRef} />
+      <ProgressRail />
+
+      <div className="relative z-10">
+        {/* Overture — darkness, a pulse, an invitation */}
+        <section className="relative flex h-screen items-center justify-center">
+          <motion.div
+            style={{ opacity: overtureOpacity }}
+            className="flex flex-col items-center text-center"
+          >
+            <span className="animate-pulse-soft block h-2 w-2 rounded-full bg-cyan-200 shadow-[0_0_24px_6px_rgba(103,232,249,0.55)]" />
+            <p className="mt-10 font-mono text-[0.6rem] uppercase tracking-[0.5em] text-faint">
+              a transmission is arriving
+            </p>
+            <p className="animate-drift mt-24 font-mono text-[0.6rem] uppercase tracking-[0.5em] text-dim">
+              descend ↓
+            </p>
+          </motion.div>
+        </section>
+
+        {acts.map((act, i) => (
+          <Act key={act.id} act={act} last={i === acts.length - 1} />
+        ))}
+      </div>
+    </main>
   );
 }
