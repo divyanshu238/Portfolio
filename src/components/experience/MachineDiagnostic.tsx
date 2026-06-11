@@ -3,7 +3,7 @@
 // CodeFixer is not described — it is witnessed.
 // A diagnostic loop: the machine scans, flags the flaw, heals the line.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const CASES = [
   {
@@ -35,16 +35,25 @@ export default function MachineDiagnostic({
   const [idx, setIdx] = useState(0);
   const [phase, setPhase] = useState<Phase>('scan');
   const [reduced, setReduced] = useState(false);
+  const [active, setActive] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setReduced(true);
       setPhase('fix');
+      return;
     }
+    // The machine only works while its chamber is on screen
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || !active) return;
     const t = setTimeout(
       () => {
         if (phase === 'scan') setPhase('flag');
@@ -57,12 +66,12 @@ export default function MachineDiagnostic({
       phase === 'scan' ? 1300 : phase === 'flag' ? 1400 : 2000
     );
     return () => clearTimeout(t);
-  }, [phase, reduced]);
+  }, [phase, reduced, active]);
 
   const c = CASES[idx];
 
   return (
-    <div className={`mt-10 max-w-xl font-mono text-xs sm:text-sm ${className}`} aria-hidden="true">
+    <div ref={root} className={`mt-10 max-w-xl font-mono text-xs sm:text-sm ${className}`} aria-hidden="true">
       <div className="relative overflow-hidden py-2">
         {phase === 'flag' ? (
           <p className="animate-glitch whitespace-nowrap text-red-400/90">{c.bad}</p>

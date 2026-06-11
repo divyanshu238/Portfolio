@@ -30,11 +30,11 @@ export default function RhythmField({
     }
 
     let raf = 0;
+    let running = false;
     let mx = 0.5;
     const onMove = (e: PointerEvent) => {
       mx = e.clientX / window.innerWidth;
     };
-    window.addEventListener('pointermove', onMove, { passive: true });
 
     const tick = (t: number) => {
       const time = t / 1000;
@@ -44,11 +44,26 @@ export default function RhythmField({
         const v = 0.15 + Math.abs(Math.sin(time * (1.4 + (i % 5) * 0.35) + i * 0.6)) * env;
         bars[i].style.transform = `scaleY(${v})`;
       }
-      raf = requestAnimationFrame(tick);
+      if (running) raf = requestAnimationFrame(tick);
     };
-    raf = requestAnimationFrame(tick);
+
+    // The field only breathes while its chamber is on screen
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) {
+        running = true;
+        window.addEventListener('pointermove', onMove, { passive: true });
+        raf = requestAnimationFrame(tick);
+      } else if (!entry.isIntersecting && running) {
+        running = false;
+        window.removeEventListener('pointermove', onMove);
+        cancelAnimationFrame(raf);
+      }
+    });
+    io.observe(el);
 
     return () => {
+      io.disconnect();
+      running = false;
       cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', onMove);
     };
