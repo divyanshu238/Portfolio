@@ -1,10 +1,10 @@
 'use client';
 
 // ═══════════════════════════════════════════════════════════
-// THE JOURNEY
-// Not a portfolio. A single continuous travel through a mind:
+// THE JOURNEY — director's cut
 // Overture → Signal → Forge → Creator → Network → Evolution → Horizon
-// The fixed cosmos behind transforms as the story scrolls.
+// The cosmos transforms, the atmosphere color-grades the page,
+// and the text arrives as decoded transmissions.
 // ═══════════════════════════════════════════════════════════
 
 import { useEffect, useRef } from 'react';
@@ -13,7 +13,9 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import Lenis from 'lenis';
 
 import Act from '@/components/experience/Act';
-import ProgressRail from '@/components/experience/ProgressRail';
+import Atmosphere from '@/components/experience/Atmosphere';
+import DecodeText from '@/components/experience/DecodeText';
+import SignalThread from '@/components/experience/SignalThread';
 import { acts } from '@/lib/story';
 
 const CosmosCanvas = dynamic(() => import('@/components/experience/CosmosCanvas'), {
@@ -61,10 +63,11 @@ export default function Home() {
   return (
     <main className="relative">
       <CosmosCanvas progress={progressRef} />
-      <ProgressRail />
+      <Atmosphere />
+      <SignalThread />
 
       <div className="relative z-10">
-        {/* Overture — darkness, a pulse, an invitation */}
+        {/* Overture — darkness, a pulse, a transmission decoding itself */}
         <section className="relative flex h-screen items-center justify-center">
           <motion.div
             style={{ opacity: overtureOpacity }}
@@ -72,10 +75,11 @@ export default function Home() {
           >
             <span className="animate-pulse-soft block h-2 w-2 rounded-full bg-cyan-200 shadow-[0_0_24px_6px_rgba(103,232,249,0.55)]" />
             <p className="mt-10 font-mono text-[0.6rem] uppercase tracking-[0.5em] text-faint">
-              a transmission is arriving
+              <DecodeText text="a transmission is arriving" delay={400} />
             </p>
-            <p className="animate-drift mt-24 font-mono text-[0.6rem] uppercase tracking-[0.5em] text-dim">
-              descend ↓
+            <span className="animate-plumb mt-16 block h-16 w-px bg-gradient-to-b from-cyan-200/70 to-transparent" />
+            <p className="mt-4 font-mono text-[0.6rem] uppercase tracking-[0.5em] text-dim">
+              <DecodeText text="follow it down" delay={1600} />
             </p>
           </motion.div>
         </section>
