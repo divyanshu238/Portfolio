@@ -82,7 +82,7 @@ export default function MachineDiagnostic({
         {phase === 'fix' ? (
           <span style={{ color: accent }}>{c.label}</span>
         ) : (
-          <span className="text-faint">scanning\u2026</span>
+          <span className="text-faint">scanning…</span>
         )}
       </p>
     </div>

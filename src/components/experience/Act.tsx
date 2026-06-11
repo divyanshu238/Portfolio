@@ -111,7 +111,7 @@ export default function Act({ act, last = false }: { act: StoryAct; last?: boole
             <p className="mt-16 font-mono text-xs text-faint">
               {act.coda}
               <span className="animate-blink ml-1" style={{ color: accent }}>
-                \u258d
+                ▍
               </span>
             </p>
           )}
